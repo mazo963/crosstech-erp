@@ -123,3 +123,8 @@ ol.stepsl li > strong { margin-right: 10px; }
 .img-field { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .img-field img { max-height: 48px; max-width: 160px; border: 1px solid #e5e7eb; background: #fff; }
 .juchu-done { color: #047857; font-weight: 600; } .juchu-shipped { color: #1d4ed8; font-weight: 600; } .juchu-wip { color: #b45309; } .juchu-none { color: #6b7280; }
+.costs { border-top: 1px dashed var(--line); margin-top: 8px; padding-top: 8px; }
+.cost-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px 10px; padding: 10px; border: 1px solid var(--line); border-radius: 6px; background: #fafafa; }
+.cost-row label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: #4b5563; }
+.cost-amt { display: flex; flex-direction: column; justify-content: flex-end; gap: 3px; font-size: 13px; }
+.cost-pur { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 3px; font-size: 13px; }

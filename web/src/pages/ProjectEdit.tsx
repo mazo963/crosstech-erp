@@ -26,12 +26,24 @@ export function ProjectEdit({ id, myId, canWrite, onBack }: {
   const [staff, setStaff] = useState<Opt[]>([]);
   const [taxCategories, setTaxCategories] = useState<{ code: string; name: string }[]>([{ code: "standard", name: "標準税率" }]);
   const [amounts, setAmounts] = useState<Record<string, number>>({});
+  const [costs, setCosts] = useState<Record<string, { cost: number; own: number; vendor: number }>>({});
   const [summary, setSummary] = useState<Summary | null>(null);
   const [ai, setAi] = useState<AiResult | null>(null);
   const [aiOpen, setAiOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [rev, setRev] = useState(0); // 保存・変換のたびに増やし、発行イメージを更新する
+
+  // 外注費を保存したとき: 入力中の品目は触らず、金額・原価・粗利の表示だけを読み直す
+  async function refreshAmounts(pid: string) {
+    const [it, sm] = await Promise.all([
+      supabase.from("v_item_progress").select("id, sale_amount, cost_amount, own_cost_amount, vendor_cost_amount").eq("project_id", pid),
+      supabase.from("v_project_summary").select("project_no, sales_amount, cost_amount, gross_profit, margin_pct").eq("id", pid).single(),
+    ]);
+    const rows = (it.data as Record<string, unknown>[] | null) ?? [];
+    setCosts(Object.fromEntries(rows.map((x) => [x.id as string, { cost: Number(x.cost_amount), own: Number(x.own_cost_amount), vendor: Number(x.vendor_cost_amount) }])));
+    if (sm.data) setSummary(sm.data as Summary);
+  }
 
   async function load(pid: string) {
     const [p, it, sm] = await Promise.all([
@@ -51,6 +63,7 @@ export function ProjectEdit({ id, myId, canWrite, onBack }: {
     setItems(rows.map(itemFromRow));
     setOrigIds(rows.map((x) => x.id as string));
     setAmounts(Object.fromEntries(rows.map((x) => [x.id as string, Number(x.sale_amount)])));
+    setCosts(Object.fromEntries(rows.map((x) => [x.id as string, { cost: Number(x.cost_amount), own: Number(x.own_cost_amount), vendor: Number(x.vendor_cost_amount) }])));
     setSummary(sm.data as Summary | null);
     setRev((n) => n + 1);
   }
@@ -171,7 +184,7 @@ export function ProjectEdit({ id, myId, canWrite, onBack }: {
         <label>備考（帳票に印字）<textarea rows={2} value={head.notes} onChange={(e) => setH("notes", e.target.value)} disabled={ro} /></label>
         <label>社内メモ（帳票に出ません）<textarea rows={2} value={head.internal_memo} onChange={(e) => setH("internal_memo", e.target.value)} disabled={ro} /></label>
       </div>
-      <ItemsEditor items={items} vendors={vendors} taxCategories={taxCategories} amounts={amounts} readOnly={ro} onChange={setItems} />
+      <ItemsEditor items={items} vendors={vendors} taxCategories={taxCategories} amounts={amounts} costs={costs} readOnly={ro} onChange={setItems} onCostsChanged={() => projectId && refreshAmounts(projectId)} />
       {summary && (
         <div className="card row">
           <span>売上 {yen(summary.sales_amount)}</span><span>原価 {yen(summary.cost_amount)}</span>
