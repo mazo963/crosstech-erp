@@ -1,5 +1,6 @@
 /* 画面全体: 左のメニュー（固定幅）＋ 内容（残りの幅いっぱい）。ページが変わっても幅が変わらない */
-:root { font-family: system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif; color: #1f2937; background: #f3f4f6; font-size: 14px; --line: #e5e7eb; --blue: #2563eb; }
+/* 日本語の書体を明示する。system-ui を先頭にすると、日本語フォントの無い環境で漢字が中国語の字形（例: 直・骨・返）になることがある */
+:root { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", "Noto Sans CJK JP", "IPAexGothic", "IPAGothic", sans-serif; color: #1f2937; background: #f3f4f6; font-size: 14px; --line: #e5e7eb; --blue: #2563eb; }
 html { overflow-y: scroll; scrollbar-gutter: stable; } /* 縦のスクロールバーの有無で、横幅が動かないようにする */
 body { margin: 0; }
 h2 { font-size: 18px; margin: 0; }
