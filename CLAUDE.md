@@ -1,6 +1,7 @@
 # CLAUDE.md — CROSSTECH 統合販売管理システム（crosstech-erp）
 
 このファイルは Claude Code が最初に読む作業ルールと引継ぎです。**回答・コメント・ドキュメントは日本語**で書くこと。
+**2人以上で作業するときのルール（ブランチ・PR・DB変更の順番・本番の扱い）は `CONTRIBUTING.md`。作業の一覧は GitHub の Issues。**
 
 ## 1. このシステムは何か
 

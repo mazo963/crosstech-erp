@@ -5,6 +5,7 @@
 - 基盤: Supabase（PostgreSQL / Auth / Edge Functions）＋ GitHub
 - 仕様: [`docs/仕様書_v2.md`](docs/仕様書_v2.md)
 - 作業ルールと進捗: [`CLAUDE.md`](CLAUDE.md)
+- 共同作業のルール: [`CONTRIBUTING.md`](CONTRIBUTING.md)（ブランチ・プルリクエスト・DB変更・本番の扱い）
 
 ## 状態（2026-11-01）
 
